@@ -1,0 +1,51 @@
+{
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/api/v1/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE", "PATCH" ],
+      "DownstreamPathTemplate": "/api/v1/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "localhost", "Port": 5200 }
+      ],
+      "SwaggerKey": "v1"
+    },
+    {
+      "UpstreamPathTemplate": "/api/v2/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE", "PATCH" ],
+      "DownstreamPathTemplate": "/api/v2/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "localhost", "Port": 5200 }
+      ],
+      "SwaggerKey": "v2"
+    }
+  ],
+  "SwaggerEndPoints": [
+    {
+      "Key": "v1",
+      "TransformByOcelotConfig": false,
+      "Config": [
+        {
+          "Name": "Product API V1",
+          "Version": "v1",
+          "Url": "http://localhost:5200/swagger/v1/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "v2",
+      "TransformByOcelotConfig": false,
+      "Config": [
+        {
+          "Name": "Product API V2",
+          "Version": "v2",
+          "Url": "http://localhost:5200/swagger/v2/swagger.json"
+        }
+      ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5000"
+  }
+}
