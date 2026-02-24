@@ -1,0 +1,74 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ApiVersioningDemo (port 5200)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/ApiVersioningDemo/bin/Debug/net10.0/ApiVersioningDemo.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/ApiVersioningDemo",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5200"
+      }
+    },
+    {
+      "name": "OrderService (port 5201)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/OrderService/bin/Debug/net10.0/OrderService.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/OrderService",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5201"
+      }
+    },
+    {
+      "name": "UserService (port 5202)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/UserService/bin/Debug/net10.0/UserService.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/UserService",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5202"
+      }
+    },
+    {
+      "name": "OcelotGateway (port 5000)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/OcelotGateway/bin/Debug/net10.0/OcelotGateway.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/OcelotGateway",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5000"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/swagger"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "All Services",
+      "configurations": [
+        "ApiVersioningDemo (port 5200)",
+        "OrderService (port 5201)",
+        "UserService (port 5202)",
+        "OcelotGateway (port 5000)"
+      ],
+      "stopAll": true
+    }
+  ]
+}

@@ -19,6 +19,36 @@
         { "Host": "localhost", "Port": 5200 }
       ],
       "SwaggerKey": "v2"
+    },
+    {
+      "UpstreamPathTemplate": "/api/products/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/products/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "localhost", "Port": 5200 }
+      ],
+      "SwaggerKey": "all-services"
+    },
+    {
+      "UpstreamPathTemplate": "/api/orders/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/orders/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "localhost", "Port": 5201 }
+      ],
+      "SwaggerKey": "all-services"
+    },
+    {
+      "UpstreamPathTemplate": "/api/users/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "DownstreamPathTemplate": "/api/users/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        { "Host": "localhost", "Port": 5202 }
+      ],
+      "SwaggerKey": "all-services"
     }
   ],
   "SwaggerEndPoints": [
@@ -41,6 +71,27 @@
           "Name": "Product API V2",
           "Version": "v2",
           "Url": "http://localhost:5200/swagger/v2/swagger.json"
+        }
+      ]
+    },
+    {
+      "Key": "all-services",
+      "TransformByOcelotConfig": true,
+      "Config": [
+        {
+          "Name": "Product Service",
+          "Version": "v1",
+          "Url": "http://localhost:5200/swagger/v1/swagger.json"
+        },
+        {
+          "Name": "Order Service",
+          "Version": "v1",
+          "Url": "http://localhost:5201/swagger/v1/swagger.json"
+        },
+        {
+          "Name": "User Service",
+          "Version": "v1",
+          "Url": "http://localhost:5202/swagger/v1/swagger.json"
         }
       ]
     }
