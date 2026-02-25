@@ -2,6 +2,11 @@
 # 一次啟動所有微服務 + Gateway
 # 用法：.\start-all.ps1
 
+param(
+    [switch]$NoWait,
+    [switch]$StopExisting
+)
+
 $root = $PSScriptRoot
 
 $services = @(
@@ -12,9 +17,19 @@ $services = @(
 
 $jobs = @()
 
+if ($StopExisting) {
+    Write-Host "Stopping existing openAPI dotnet processes..." -ForegroundColor DarkYellow
+    $existing = Get-CimInstance Win32_Process |
+        Where-Object { $_.Name -eq "dotnet.exe" -and $_.CommandLine -like "*$root*" }
+
+    foreach ($proc in $existing) {
+        Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
+    }
+}
+
 # 先建置所有專案
 Write-Host "Building all projects..." -ForegroundColor Cyan
-dotnet build "$root\openAPI.sln" --nologo -q
+dotnet build "$root\openAPI.sln" --nologo -v:m
 if ($LASTEXITCODE -ne 0) { Write-Error "Build failed"; exit 1 }
 
 # 啟動三個微服務（背景視窗）
@@ -50,6 +65,13 @@ Write-Host "  Order Service  : http://localhost:5201/swagger" -ForegroundColor W
 Write-Host "  User Service   : http://localhost:5202/swagger" -ForegroundColor White
 Write-Host "  Gateway UI     : http://localhost:5000/swagger  <-- 主入口" -ForegroundColor Yellow
 Write-Host ""
+
+if ($NoWait) {
+    Write-Host "NoWait mode: services will keep running." -ForegroundColor Green
+    Write-Host "Use Stop-Process / Task Manager to stop them manually." -ForegroundColor Gray
+    exit 0
+}
+
 Write-Host "Press Enter to stop all services..." -ForegroundColor Red
 Read-Host | Out-Null
 

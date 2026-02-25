@@ -27,8 +27,7 @@
       "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         { "Host": "localhost", "Port": 5200 }
-      ],
-      "SwaggerKey": "all-services"
+      ]
     },
     {
       "UpstreamPathTemplate": "/api/orders/{everything}",
@@ -38,7 +37,7 @@
       "DownstreamHostAndPorts": [
         { "Host": "localhost", "Port": 5201 }
       ],
-      "SwaggerKey": "all-services"
+      "SwaggerKey": "orders"
     },
     {
       "UpstreamPathTemplate": "/api/users/{everything}",
@@ -48,7 +47,7 @@
       "DownstreamHostAndPorts": [
         { "Host": "localhost", "Port": 5202 }
       ],
-      "SwaggerKey": "all-services"
+      "SwaggerKey": "users"
     }
   ],
   "SwaggerEndPoints": [
@@ -75,19 +74,20 @@
       ]
     },
     {
-      "Key": "all-services",
-      "TransformByOcelotConfig": true,
+      "Key": "orders",
+      "TransformByOcelotConfig": false,
       "Config": [
-        {
-          "Name": "Product Service",
-          "Version": "v1",
-          "Url": "http://localhost:5200/swagger/v1/swagger.json"
-        },
         {
           "Name": "Order Service",
           "Version": "v1",
           "Url": "http://localhost:5201/swagger/v1/swagger.json"
-        },
+        }
+      ]
+    },
+    {
+      "Key": "users",
+      "TransformByOcelotConfig": false,
+      "Config": [
         {
           "Name": "User Service",
           "Version": "v1",

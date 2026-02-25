@@ -22,6 +22,17 @@ var app = builder.Build();
 //      導致 Swagger UI 無法解析 JSON。用 OnStarting hook 在送出回應前補上。
 app.Use(async (context, next) =>
 {
+    if (context.Request.Path.StartsWithSegments("/swagger"))
+    {
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers.CacheControl = "no-store, no-cache, must-revalidate";
+            context.Response.Headers.Pragma = "no-cache";
+            context.Response.Headers.Expires = "0";
+            return Task.CompletedTask;
+        });
+    }
+
     if (context.Request.Path.StartsWithSegments("/swagger/docs"))
     {
         context.Response.OnStarting(() =>
